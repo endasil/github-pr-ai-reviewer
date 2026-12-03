@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git Code Review</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="app-header">
+      <div>
+        <h1>Git Code Review</h1>
+        <p>Reviews new pull requests in the repositories below with your local model.</p>
+      </div>
+      <div class="chips" id="header-chips"></div>
+    </header>
+
+    <p class="page-error" id="page-error" role="alert" hidden></p>
+
+    <section class="panel" aria-labelledby="repositories-heading">
+      <div class="panel-heading">
+        <h2 id="repositories-heading">Repositories</h2>
+        <span id="repository-count"></span>
+      </div>
+
+      <form class="add-form" id="add-repository-form">
+        <label for="repository-input">Add a repository</label>
+        <div class="add-row">
+          <input class="text-input" id="repository-input" type="text" placeholder="owner/repo or GitHub URL" autocomplete="off" aria-describedby="add-repository-message">
+          <button class="btn btn-primary" id="add-repository-button" type="submit"></button>
+        </div>
+        <p class="form-message" id="add-repository-message" role="status"></p>
+      </form>
+
+      <div class="table-box">
+        <table class="data-table">
+          <thead>
+            <tr><th>Repository</th><th>Status</th><th>Last poll</th><th>Open PRs</th><th class="align-right">Actions</th></tr>
+          </thead>
+          <tbody id="repository-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="reviewing-heading">
+      <div class="panel-heading">
+        <h2 id="reviewing-heading">Reviewing now</h2>
+      </div>
+      <div id="current-review"></div>
+      <div class="queue">
+        <span class="label">Queue</span>
+        <div class="queue-items" id="queue-items"></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="recent-heading">
+      <div class="panel-heading">
+        <h2 id="recent-heading">Recent reviews</h2>
+      </div>
+      <div class="table-box">
+        <table class="data-table">
+          <thead>
+            <tr><th>Pull request</th><th>Repository</th><th>Time</th><th>Comments</th><th>Result</th><th class="align-right">GitHub</th></tr>
+          </thead>
+          <tbody id="recent-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
